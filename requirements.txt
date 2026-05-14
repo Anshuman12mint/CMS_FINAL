@@ -1,0 +1,12 @@
+fastapi==0.129.0
+alembic==1.18.1
+uvicorn==0.41.0
+SQLAlchemy==2.0.43
+pydantic==2.12.4
+pydantic-settings==2.12.0
+email-validator==2.3.0
+PyMySQL==1.1.2
+psycopg[binary]==3.2.12
+PyJWT==2.10.1
+passlib[bcrypt]==1.7.4
+bcrypt==3.2.2

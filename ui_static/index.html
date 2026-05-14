@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Login</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="login-page">
+<main class="login-shell">
+    <section class="auth-panel">
+        <div>
+            <div class="brand-lockup">
+                <div class="brand-meta">
+                    <span class="role-chip">Browser UI</span>
+                    <span class="tag">Identity Linked</span>
+                    <span class="tag">Self Registration Ready</span>
+                </div>
+                <h1 class="brand-name">College Management System</h1>
+                <p class="auth-copy muted">
+                    Sign in with your college-issued ID, or activate your account if your student,
+                    teacher, or staff profile already exists in the college system.
+                </p>
+            </div>
+
+            <div id="active-session"></div>
+            <section class="connection-card" aria-labelledby="connection-card-title">
+                <div class="connection-card-head">
+                    <div>
+                        <span class="section-kicker">Connection</span>
+                        <h3 class="page-panel-title" id="connection-card-title">Frontend to backend link</h3>
+                    </div>
+                    <span class="tag" id="connection-mode-badge">Auto</span>
+                </div>
+                <div class="connection-grid">
+                    <div class="detail-pair">
+                        <span>Target</span>
+                        <strong id="connection-target">Same origin</strong>
+                    </div>
+                    <div class="detail-pair">
+                        <span>Mode</span>
+                        <strong id="connection-mode">Backend-served</strong>
+                    </div>
+                </div>
+                <p class="muted">Use the override only when the HTML UI is hosted separately from the FastAPI backend.</p>
+            </section>
+
+            <div class="auth-mode-switch" role="tablist" aria-label="Authentication mode">
+                <button class="auth-mode-button active" id="mode-sign-in" type="button" data-auth-mode="sign-in" role="tab" aria-selected="true" aria-controls="sign-in-section">Sign In</button>
+                <button class="auth-mode-button" id="mode-register" type="button" data-auth-mode="register" role="tab" aria-selected="false" aria-controls="register-section">Register</button>
+            </div>
+
+            <section class="auth-section active" id="sign-in-section" role="tabpanel" aria-labelledby="mode-sign-in">
+                <form class="auth-form" id="login-form">
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="login-id">College ID</label>
+                            <input id="login-id" type="text" placeholder="Enter student, teacher, or staff ID" autocomplete="username">
+                            <small class="muted field-note">Use the same college code assigned in the student, teacher, or staff record.</small>
+                        </div>
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <div class="input-action-wrap">
+                                <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+                                <button class="input-action" type="button" data-password-toggle="password" aria-label="Show password">Show</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+                        <button class="button" type="submit" data-busy-label="Signing In...">Sign In</button>
+                        <button class="button-secondary" type="button" id="open-register-flow">Need to register?</button>
+                    </div>
+
+                    <div id="login-status" class="status-banner info" role="status" aria-live="polite">Sign in with your college-issued login ID to open the right workspace.</div>
+                </form>
+            </section>
+
+            <section class="auth-section" id="register-section" role="tabpanel" aria-labelledby="mode-register" hidden>
+                <div class="auth-step-card">
+                    <span class="section-kicker">Registration Flow</span>
+                    <h3 class="page-panel-title">Activate an existing college profile</h3>
+                    <p class="muted">
+                        Self-registration is available only when your student, teacher, or staff record already exists.
+                        We verify your role, login ID, and date of birth before allowing password setup.
+                    </p>
+                    <div class="step-list" aria-label="Registration steps">
+                        <div class="step-chip"><strong>1</strong><span>Verify role, code, and date of birth.</span></div>
+                        <div class="step-chip"><strong>2</strong><span>Review the linked profile details.</span></div>
+                        <div class="step-chip"><strong>3</strong><span>Create a password and open the workspace.</span></div>
+                    </div>
+                </div>
+
+                <form class="auth-form" id="register-check-form">
+                    <div class="field-grid two">
+                        <div class="field">
+                            <label for="register-role">Role</label>
+                            <select id="register-role" autocomplete="organization-title">
+                                <option value="Student">Student</option>
+                                <option value="Teacher">Teacher</option>
+                                <option value="Staff">Staff</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="register-login-id">College ID</label>
+                            <input id="register-login-id" type="text" placeholder="For example STU-00001" autocomplete="username">
+                        </div>
+                        <div class="field span-2">
+                            <label for="register-dob">Date of Birth</label>
+                            <input id="register-dob" type="date" autocomplete="bday">
+                            <small class="muted field-note">The date must match the date already stored on your existing college profile.</small>
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+                        <button class="button" type="submit" data-busy-label="Verifying...">Verify My Record</button>
+                        <button class="button-quiet" type="button" id="reset-register-flow">Reset</button>
+                    </div>
+
+                    <div id="register-check-status" class="status-banner info" role="status" aria-live="polite">Use the same college ID stored on your existing record.</div>
+                </form>
+
+                <div id="register-summary" class="auth-summary-card hidden"></div>
+
+                <form class="auth-form hidden" id="register-complete-form">
+                    <div class="field-grid two">
+                        <div class="field">
+                            <label for="register-password">Create Password</label>
+                            <div class="input-action-wrap">
+                                <input id="register-password" type="password" placeholder="Minimum 8 characters" autocomplete="new-password">
+                                <button class="input-action" type="button" data-password-toggle="register-password" aria-label="Show registration password">Show</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="register-password-confirm">Confirm Password</label>
+                            <div class="input-action-wrap">
+                                <input id="register-password-confirm" type="password" placeholder="Re-enter password" autocomplete="new-password">
+                                <button class="input-action" type="button" data-password-toggle="register-password-confirm" aria-label="Show password confirmation">Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="password-rules" id="password-rules" aria-live="polite">
+                        <div class="rule-item" data-rule="length">At least 8 characters</div>
+                        <div class="rule-item" data-rule="letter">Contains a letter</div>
+                        <div class="rule-item" data-rule="number">Contains a number</div>
+                        <div class="rule-item" data-rule="match">Passwords match</div>
+                    </div>
+
+                    <div class="button-row">
+                        <button class="button" type="submit" data-busy-label="Activating...">Complete Registration</button>
+                        <button class="button-secondary" type="button" id="edit-register-details">Change Details</button>
+                    </div>
+
+                    <div id="register-complete-status" class="status-banner info" role="status" aria-live="polite">After verification, set your password to activate the linked account.</div>
+                </form>
+            </section>
+
+            <details class="page-panel settings-panel">
+                <summary>Advanced connection settings</summary>
+                <div class="field-grid" style="margin-top: 16px;">
+                    <div class="field">
+                        <label for="api-base">Backend Base URL Override</label>
+                        <input id="api-base" type="url" placeholder="Leave empty to use the current site origin">
+                        <small class="muted">Leave this empty for backend-served mode. Set it only when serving the HTML UI separately during local development.</small>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer-note">
+            <strong>Identity note:</strong> admins are not publicly self-registered here. Student, teacher, and staff activation only works when the underlying profile already exists.
+        </div>
+    </section>
+
+    <aside class="auth-aside">
+        <span class="section-kicker">V1 Flow</span>
+        <h2 class="section-title">Identity-linked workspaces with meeting chat and future-ready communication</h2>
+        <p class="muted">
+            The browser UI now mirrors the backend identity model. College IDs are the login key,
+            self-registration activates existing profiles, and workspaces stay linked to the correct student,
+            teacher, or staff record.
+        </p>
+
+        <div class="overview-grid">
+            <section class="overview-panel">
+                <span class="section-kicker">Public Access</span>
+                <h3 class="page-panel-title">Sign In or Activate</h3>
+                <div class="list-stack">
+                    <article class="list-item">
+                        <div class="list-item-header">
+                            <h4>College ID Login</h4>
+                            <span class="status-badge success">Live Contract</span>
+                        </div>
+                        <p>Login uses the backend `loginId` contract directly for admins, staff, teachers, and students.</p>
+                    </article>
+                    <article class="list-item">
+                        <div class="list-item-header">
+                            <h4>Self Registration</h4>
+                            <span class="status-badge warning">Verified</span>
+                        </div>
+                        <p>Students, teachers, and staff verify their role, college ID, and date of birth before setting a password.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="overview-panel">
+                <span class="section-kicker">Workspaces</span>
+                <h3 class="page-panel-title">Role-based Routing</h3>
+                <div class="list-stack">
+                    <article class="list-item">
+                        <div class="list-item-header">
+                            <h4>Admin and Staff</h4>
+                            <span class="status-badge success">Operational Shell</span>
+                        </div>
+                        <p>Manage student, teacher, and staff records, then move into meetings, chat, fees, and academics.</p>
+                    </article>
+                    <article class="list-item">
+                        <div class="list-item-header">
+                            <h4>Teacher and Student</h4>
+                            <span class="status-badge success">Linked Profiles</span>
+                        </div>
+                        <p>Workspace access stays tied to the underlying linked profile rather than to a loose email match.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <section class="page-panel">
+            <span class="section-kicker">Communication</span>
+            <div class="mini-grid">
+                <article class="mini-card">
+                    <h4>Meetings</h4>
+                    <p class="muted">Rooms keep provider, host, visibility, and recording metadata visible inside the UI.</p>
+                </article>
+                <article class="mini-card">
+                    <h4>Chat</h4>
+                    <p class="muted">Meeting conversations still power v1 chat while the assistant layer stays ready for future backend APIs.</p>
+                </article>
+                <article class="mini-card">
+                    <h4>Backend-Served</h4>
+                    <p class="muted">The preferred runtime still serves this HTML UI directly from the backend static bundle.</p>
+                </article>
+                <article class="mini-card">
+                    <h4>Self-Service Ready</h4>
+                    <p class="muted">Admin-managed codes and DOB fields now align with the public registration journey.</p>
+                </article>
+            </div>
+        </section>
+    </aside>
+</main>
+<script type="module" src="assets/js/index.js"></script>
+</body>
+</html>

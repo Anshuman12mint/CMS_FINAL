@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: cms-backend-final
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m APP.Utils.Database.MigrationConfig upgrade head && uvicorn MainApplication:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DOCS_ENABLED
+        value: false
+      - key: DB_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRUSTED_HOSTS
+        sync: false
+      - key: CORS_ALLOWED_ORIGIN_PATTERNS
+        sync: false
+      - key: AUTO_INITIALIZE_SCHEMA
+        value: false
+      - key: RUN_MIGRATIONS_ON_STARTUP
+        value: false
+      - key: MEETINGS_PROVIDER
+        value: Jitsi
+      - key: MEETINGS_JITSI_BASE_URL
+        value: https://meet.jit.si

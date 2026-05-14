@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.db-journal
+test_runtime/
+manual_*.db
+manual_*.db-journal
+migration_smoke.db
+.idea/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
